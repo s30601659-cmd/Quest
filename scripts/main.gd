@@ -117,7 +117,18 @@ func _draw() -> void:
     draw_rect(Rect2(Vector2(0, world_floor), Vector2(world_width, 110)), Color(0.13, 0.16, 0.34))
     draw_rect(Rect2(Vector2(0, world_floor - 12), Vector2(world_width, 14)), Color(0.24, 0.65, 0.58))
     for x in [520.0, 930.0, 1330.0, 1760.0, 2180.0]:
-        var w := 250.0 if x != 930.0 and x != 1760.0 else 230.0
-        draw_rect(Rect2(Vector2(x - w * 0.5, (475.0 if x == 520.0 else 390.0 if x == 930.0 else 490.0 if x == 1330.0 else 405.0 if x == 1760.0 else 500.0), Vector2(w, 12)), Color(0.26, 0.72, 0.65))
+        var w: float = 250.0
+        var platform_y: float = 500.0
+        if x == 520.0:
+            platform_y = 475.0
+        elif x == 930.0:
+            w = 230.0
+            platform_y = 390.0
+        elif x == 1330.0:
+            platform_y = 490.0
+        elif x == 1760.0:
+            w = 230.0
+            platform_y = 405.0
+        draw_rect(Rect2(Vector2(x - w * 0.5, platform_y), Vector2(w, 12)), Color(0.26, 0.72, 0.65))
     draw_string(ThemeDB.fallback_font, Vector2(28, 48), "STARry REALM  |  HP %d" % (player.health if is_instance_valid(player) else 0), HORIZONTAL_ALIGNMENT_LEFT, -1, 26, Color.WHITE)
     draw_string(ThemeDB.fallback_font, Vector2(28, 82), message, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color(0.75, 0.86, 1.0))
