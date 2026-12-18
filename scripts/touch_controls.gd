@@ -25,7 +25,7 @@ func _input(event: InputEvent) -> void:
     var s := get_viewport_rect().size
     if event is InputEventScreenTouch:
         if event.pressed:
-            var p := event.position
+            var p: Vector2 = event.position
             var action := ""
             if p.x < s.x * 0.23:
                 action = "move_left"
