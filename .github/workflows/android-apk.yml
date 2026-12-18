@@ -26,7 +26,9 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-          # Do not request the removed legacy SDK package "tools".
+        with:
+          # Override the action default; legacy "tools" is no longer available.
+          packages: platform-tools
 
       - name: Install Android SDK components
         run: |
