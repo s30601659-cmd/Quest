@@ -32,7 +32,6 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          # Override the action default; legacy "tools" is no longer available.
           packages: platform-tools
 
       - name: Install Android SDK components
@@ -70,9 +69,11 @@ jobs:
           retention-days: 14
 
       - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          name: Starry Realm ${{ github.ref_name }}
+          tag_name: v0.1.1
+          target_commitish: ${{ github.sha }}
+          name: Starry Realm v0.1.1
           generate_release_notes: true
           files: build/StarryRealm-debug.apk
