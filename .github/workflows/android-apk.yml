@@ -48,13 +48,13 @@ jobs:
       - name: Import project
         run: godot --headless --editor --path . --quit
 
-      - name: Install Android build template into project
-        run: godot --headless --editor --path . --install-android-build-template
-
-      - name: Export debug APK
+      - name: Install Android build template and export debug APK
+        timeout-minutes: 20
         run: |
           mkdir -p build
-          godot --headless --path . --export-debug "Android" build/StarryRealm-debug.apk
+          godot --headless --path . --verbose \
+            --install-android-build-template \
+            --export-debug "Android" build/StarryRealm-debug.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
