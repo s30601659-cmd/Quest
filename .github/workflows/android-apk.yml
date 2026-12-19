@@ -1,45 +1,36 @@
 name: Build Android APK
-
 on:
   push:
     branches: [main]
-    tags:
-      - 'v*'
+    tags: ['v*']
   workflow_dispatch:
-
 permissions:
   contents: write
-
 jobs:
   android-apk:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
       - name: Install Godot
         uses: chickensoft-games/setup-godot@v1
         with:
           version: 4.3.0
           use-dotnet: false
-
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
           packages: platform-tools
-
       - name: Install Android SDK components
         run: |
           sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-
       - name: Install Godot Android export templates
         run: |
           mkdir -p "$HOME/.local/share/godot/export_templates/4.3.stable"
@@ -48,10 +39,8 @@ jobs:
             -o /tmp/godot-templates.tpz
           unzip -q /tmp/godot-templates.tpz -d /tmp/godot-templates
           cp -a /tmp/godot-templates/templates/. "$HOME/.local/share/godot/export_templates/4.3.stable/"
-
       - name: Import project
         run: godot --headless --editor --path . --quit
-
       - name: Install Android build template and export debug APK
         timeout-minutes: 20
         run: |
@@ -59,7 +48,6 @@ jobs:
           godot --headless --path . --verbose \
             --install-android-build-template \
             --export-debug "Android" build/StarryRealm-debug.apk
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
@@ -67,13 +55,12 @@ jobs:
           path: build/StarryRealm-debug.apk
           if-no-files-found: error
           retention-days: 14
-
       - name: Publish GitHub Release
-        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1.2
+          tag_name: ${{ github.ref_name }}
           target_commitish: ${{ github.sha }}
-          name: Starry Realm v0.1.2
+          name: Starry Realm ${{ github.ref_name }}
           generate_release_notes: true
           files: build/StarryRealm-debug.apk
