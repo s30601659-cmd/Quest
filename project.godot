@@ -4,7 +4,7 @@ config_version=5
 
 [application]
 config/name="星空之境 Starry Realm"
-config/version="0.1.1"
+config/version="0.1.2"
 run/main_scene="res://scenes/main.tscn"
 
 [display]
