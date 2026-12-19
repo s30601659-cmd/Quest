@@ -165,15 +165,20 @@ func _draw() -> void:
     ]), CYAN)
     draw_circle(Vector2(-18, -51), 2.0, Color.WHITE)
 
-    # Energy blade and its small hilt.
-    draw_line(Vector2(23, -2), Vector2(36, -8), INK, 7.0)
-    draw_line(Vector2(24, -3), Vector2(35, -9), GOLD, 2.0)
+    # A small floating star familiar; during an attack it releases a
+    # stylized, non-weapon magical pulse.
+    draw_circle(Vector2(30, -8), 7.0, Color(0.25, 0.82, 1.0, 0.20))
+    draw_colored_polygon(PackedVector2Array([
+        Vector2(30, -17), Vector2(33, -10), Vector2(40, -8),
+        Vector2(33, -5), Vector2(30, 2), Vector2(27, -5),
+        Vector2(20, -8), Vector2(27, -11)
+    ]), CYAN)
+    draw_circle(Vector2(30, -8), 2.0, Color.WHITE)
     if attacking:
-        draw_colored_polygon(PackedVector2Array([
-            Vector2(31, -8), Vector2(90, -39), Vector2(47, -2)
-        ]), Color(0.38, 0.91, 1.0, 0.88))
-        draw_line(Vector2(34, -7), Vector2(85, -36), Color.WHITE, 3.0)
-        draw_arc(Vector2(28, -9), 60, -0.85, 0.75, 28, CYAN, 4.0)
+        draw_arc(Vector2(31, -8), 58, -0.85, 0.75, 28, CYAN, 4.0)
+        draw_circle(Vector2(76, -28), 4.0, Color(0.55, 0.94, 1.0, 0.9))
+        draw_circle(Vector2(91, -4), 2.5, Color.WHITE)
+        draw_circle(Vector2(62, 5), 3.0, CYAN)
 
     draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
