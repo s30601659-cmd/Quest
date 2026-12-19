@@ -73,7 +73,7 @@ func _draw()->void:
     var hurt:=hurt_cooldown>0.0
     var tint:=Color("#ffd5dc") if hurt and int(anim_time*18.0)%2==0 else Color.WHITE
     draw_set_transform(Vector2(0,bob),0.0,Vector2(float(facing),1.0))
-    draw_ellipse(Vector2(0,7),Vector2(25,6),Color(0.035,0.055,0.12,0.22))
+    _draw_ellipse(Vector2(0,7),Vector2(25,6),Color(0.035,0.055,0.12,0.22))
     draw_colored_polygon(PackedVector2Array([Vector2(-9,-19),Vector2(-24,-12),Vector2(-39,8),Vector2(-34,27),Vector2(-21,21),Vector2(-8,8),Vector2(3,-3)]),Color("#273d70")*tint)
     draw_colored_polygon(PackedVector2Array([Vector2(-24,-9),Vector2(-35,9),Vector2(-29,23),Vector2(-20,17),Vector2(-14,2)]),Color("#5879ae")*tint)
     draw_line(Vector2(-32,9),Vector2(-23,18),GOLD,2.0)
@@ -122,3 +122,10 @@ func _draw()->void:
         draw_circle(Vector2(72,-29),3.0,Color(0.75,0.98,1.0,alpha))
         draw_circle(Vector2(91,-4),2.0,Color(1.0,0.98,0.88,alpha))
     draw_set_transform(Vector2.ZERO,0.0,Vector2.ONE)
+
+func _draw_ellipse(center:Vector2,radii:Vector2,color:Color)->void:
+    var points:=PackedVector2Array()
+    for i in range(24):
+        var angle:=TAU*float(i)/24.0
+        points.append(center+Vector2(cos(angle)*radii.x,sin(angle)*radii.y))
+    draw_colored_polygon(points,color)

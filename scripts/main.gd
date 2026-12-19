@@ -120,21 +120,21 @@ func _draw()->void:
     for i in range(7):
         var px:=float(i)*430.0+150.0
         var py:=135.0+float(i%3)*52.0
-        draw_circle(Vector2(px,py),66,Color("#d8d8df",0.025))
-        draw_circle(Vector2(px,py),43,Color("#e7e4df",0.035))
-        draw_colored_polygon(PackedVector2Array([Vector2(px-145,py+120),Vector2(px-95,py+80),Vector2(px+92,py+80),Vector2(px+152,py+115),Vector2(px+74,py+139),Vector2(px-70,py+143)]),Color("#263956",0.65))
+        draw_circle(Vector2(px,py),66,Color("#d8d8df").with_alpha(0.025))
+        draw_circle(Vector2(px,py),43,Color("#e7e4df").with_alpha(0.035))
+        draw_colored_polygon(PackedVector2Array([Vector2(px-145,py+120),Vector2(px-95,py+80),Vector2(px+92,py+80),Vector2(px+152,py+115),Vector2(px+74,py+139),Vector2(px-70,py+143)]),Color("#263956").with_alpha(0.65))
     for i in range(72):
         var x:=fposmod(float(i*173)-camera_x*0.12,world_width)
         var y:=36.0+float((i*47)%260)
         var radius:=1.0+float(i%3)*0.55
-        var color:=Color("#e4e9f2",0.72) if i%5!=0 else Color("#f3d9a7",0.8)
+        var color:=Color("#e4e9f2").with_alpha(0.72) if i%5!=0 else Color("#f3d9a7").with_alpha(0.8)
         draw_circle(Vector2(x,y),radius,color)
-    draw_circle(Vector2(1010,115),34,Color("#e7e4d9",0.13))
-    draw_circle(Vector2(1010,115),27,Color("#e7e4d9",0.18))
+    draw_circle(Vector2(1010,115),34,Color("#e7e4d9").with_alpha(0.13))
+    draw_circle(Vector2(1010,115),27,Color("#e7e4d9").with_alpha(0.18))
     for i in range(32):
         var x:=float(i)*92.0-fposmod(camera_x*0.2,92.0)
         var y:=390.0+float((i*29)%38)
-        draw_colored_polygon(PackedVector2Array([Vector2(x-48,y+70),Vector2(x-42,y+18),Vector2(x-15,y-25),Vector2(x+8,y-55),Vector2(x+34,y-12),Vector2(x+49,y+70)]),Color("#344b67",0.8))
+        draw_colored_polygon(PackedVector2Array([Vector2(x-48,y+70),Vector2(x-42,y+18),Vector2(x-15,y-25),Vector2(x+8,y-55),Vector2(x+34,y-12),Vector2(x+49,y+70)]),Color("#344b67").with_alpha(0.8))
         draw_line(Vector2(x+3,y+12),Vector2(x+3,y+74),Color("#293c56"),5.0)
     draw_rect(Rect2(0,world_floor,world_width,110),LAND_DARK)
     draw_rect(Rect2(0,world_floor-12,world_width,15),MINT)
@@ -143,8 +143,8 @@ func _draw()->void:
         var x:=float(i)*25.0
         var y:=world_floor-11.0
         var h:=5.0+float((i*13)%10)
-        draw_line(Vector2(x,y),Vector2(x-3,y-h),Color("#b3d4b5",0.75),1.5)
-        draw_line(Vector2(x+3,y),Vector2(x+7,y-h*0.75),Color("#6eaa94",0.85),1.5)
+        draw_line(Vector2(x,y),Vector2(x-3,y-h),Color("#b3d4b5").with_alpha(0.75),1.5)
+        draw_line(Vector2(x+3,y),Vector2(x+7,y-h*0.75),Color("#6eaa94").with_alpha(0.85),1.5)
     var platform_x:=[520.0,930.0,1330.0,1760.0,2180.0]
     var platform_w:=[250.0,230.0,260.0,250.0,260.0]
     var platform_y:=[475.0,390.0,490.0,405.0,500.0]
@@ -157,10 +157,10 @@ func _draw()->void:
         draw_rect(Rect2(px-w*0.5,py+14,w,10),Color("#34475e"))
         for j in range(7):
             var sx:=px-w*0.5+float(j)*w/7.0+8.0
-            draw_circle(Vector2(sx,py+5),2.0,Color("#d0c6a8",0.5))
+            draw_circle(Vector2(sx,py+5),2.0,Color("#d0c6a8").with_alpha(0.5))
     draw_string(ThemeDB.fallback_font,Vector2(30,42),"STARFALL GROVE",HORIZONTAL_ALIGNMENT_LEFT,-1,22,Color("#f1eadb"))
     draw_string(ThemeDB.fallback_font,Vector2(31,64),"THE FLOATING WOODS",HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("#a8c7d2"))
-    draw_rect(Rect2(30,82,190,12),Color("#17213d",0.8))
+    draw_rect(Rect2(30,82,190,12),Color("#17213d").with_alpha(0.8))
     draw_rect(Rect2(31,83,188,10),Color("#38425f"))
     var hp:=float(player.health)/100.0 if is_instance_valid(player) else 0.0
     draw_rect(Rect2(31,83,188.0*hp,10),Color("#d58f9a"))
